@@ -1,0 +1,1 @@
+{"description":"AI agent that writes a sourced due-diligence memo per Solana token, powered by the CoinGecko API.","engines":{"node":">=20"},"name":"solana-token-diligence-agent","private":true,"scripts":{"memo":"node src/index.js","scout":"node src/index.js --scout","start":"node src/server.js","test":"node --test"},"type":"module","version":"0.2.0"}
