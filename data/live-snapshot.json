@@ -1,0 +1,229 @@
+{
+  "_note": "Real CoinGecko Pro API responses fetched 14 Dec 2026 with the project Analyst key, trimmed to the fields the memo uses (top pools only; pool_count/new_pool_count keep the true totals). Served only when no COINGECKO_API_KEY is set, always labelled LIVE-SNAPSHOT with the original fetched_at timestamps. Data by CoinGecko.",
+  "meta": {
+    "id": "jupiter-exchange-solana",
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "category": "Solana ecosystem",
+    "peers": [
+      "raydium",
+      "pyth-network",
+      "jito-governance-token"
+    ],
+    "symbol": "jup",
+    "name": "Jupiter"
+  },
+  "sources": {
+    "market": {
+      "endpoint": "/coins/markets?vs_currency=usd&ids=jupiter-exchange-solana&price_change_percentage=24h,7d",
+      "fetched_at": "2026-12-14T10:27:41.104770Z"
+    },
+    "pools": {
+      "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+      "fetched_at": "2026-12-14T10:27:41.522890Z"
+    },
+    "info": {
+      "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info",
+      "fetched_at": "2026-12-14T10:27:41.975074Z"
+    },
+    "peers": {
+      "endpoint": "/coins/markets?vs_currency=usd&ids=raydium,pyth-network,jito-governance-token&price_change_percentage=24h,7d",
+      "fetched_at": "2026-12-14T10:27:42.368681Z"
+    },
+    "new_pools": {
+      "endpoint": "/onchain/networks/solana/new_pools",
+      "fetched_at": "2026-12-14T10:27:42.855369Z"
+    },
+    "contract": {
+      "endpoint": "/coins/solana/contract/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "fetched_at": "2026-12-14T10:27:44.266326Z"
+    }
+  },
+  "market": {
+    "id": "jupiter-exchange-solana",
+    "symbol": "jup",
+    "name": "Jupiter",
+    "current_price": 0.200214,
+    "market_cap": 664398901,
+    "total_volume": 33997921,
+    "price_change_percentage_24h_in_currency": -2.76185,
+    "price_change_percentage_7d_in_currency": -5.5097,
+    "last_updated": "2026-12-14T10:26:56.000Z"
+  },
+  "pool_count": 20,
+  "pools": [
+    {
+      "name": "JUP / SOL",
+      "reserve_in_usd": "1365836.0072",
+      "volume_usd": {
+        "h24": "389686.790245826"
+      },
+      "pool_created_at": "2024-03-19T03:11:43Z",
+      "dex": "meteora"
+    },
+    {
+      "name": "JUP / SOL",
+      "reserve_in_usd": "410788.564",
+      "volume_usd": {
+        "h24": "468437.290879595"
+      },
+      "pool_created_at": "2026-05-01T00:00:03Z",
+      "dex": "orca"
+    },
+    {
+      "name": "JUP / USDC",
+      "reserve_in_usd": "57386.3787",
+      "volume_usd": {
+        "h24": "400509.542801871"
+      },
+      "pool_created_at": "2026-06-16T00:25:35Z",
+      "dex": "zerofi"
+    },
+    {
+      "name": "JUP / USDC",
+      "reserve_in_usd": "174317.6634",
+      "volume_usd": {
+        "h24": "78594.7389071668"
+      },
+      "pool_created_at": "2024-05-27T22:12:00Z",
+      "dex": "meteora"
+    },
+    {
+      "name": "JUP / SOL",
+      "reserve_in_usd": "159712.4513",
+      "volume_usd": {
+        "h24": "44307.4122336135"
+      },
+      "pool_created_at": "2024-04-24T11:12:00Z",
+      "dex": "meteora"
+    },
+    {
+      "name": "JUP / USDC",
+      "reserve_in_usd": "38482.0869",
+      "volume_usd": {
+        "h24": "137946.348137514"
+      },
+      "pool_created_at": "2026-05-01T00:00:03Z",
+      "dex": "orca"
+    }
+  ],
+  "info": {
+    "holders": {
+      "count": 824395,
+      "distribution_percentage": {
+        "top_10": "64.7162",
+        "11_20": "6.4518",
+        "21_40": "5.6549",
+        "rest": "23.1771"
+      },
+      "last_updated": "2026-12-14T10:24:24Z"
+    },
+    "mint_authority": "no",
+    "freeze_authority": "no",
+    "is_honeypot": "unknown"
+  },
+  "peers": [
+    {
+      "id": "pyth-network",
+      "market_cap": 329768882
+    },
+    {
+      "id": "raydium",
+      "market_cap": 298516773
+    },
+    {
+      "id": "jito-governance-token",
+      "market_cap": 87062574
+    }
+  ],
+  "new_pool_count": 20,
+  "new_pools": [
+    {
+      "name": "FIGHT / SOL",
+      "reserve_in_usd": "2704.493",
+      "volume_usd": {
+        "h24": "1320.1981301715"
+      },
+      "pool_created_at": "2026-12-14T10:27:20Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "$CAT / SOL",
+      "reserve_in_usd": "925.1108",
+      "volume_usd": {
+        "h24": "39.1906683218"
+      },
+      "pool_created_at": "2026-12-14T10:27:12Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "Solchy / SOL",
+      "reserve_in_usd": "3387.6102",
+      "volume_usd": {
+        "h24": "1770.5006405077"
+      },
+      "pool_created_at": "2026-12-14T10:27:10Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "Bully / SOL",
+      "reserve_in_usd": "1800.1359",
+      "volume_usd": {
+        "h24": "3497.051114429"
+      },
+      "pool_created_at": "2026-12-14T10:27:10Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "$OWL / SOL",
+      "reserve_in_usd": "1662.2932",
+      "volume_usd": {
+        "h24": "319.2070785664"
+      },
+      "pool_created_at": "2026-12-14T10:26:57Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "pruple / SOL",
+      "reserve_in_usd": "395.8038",
+      "volume_usd": {
+        "h24": "523.3764996911"
+      },
+      "pool_created_at": "2026-12-14T10:26:54Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "vrl / SOL",
+      "reserve_in_usd": "2108.2617",
+      "volume_usd": {
+        "h24": "11.1043202773"
+      },
+      "pool_created_at": "2026-12-14T10:26:52Z",
+      "dex": "pump-fun"
+    },
+    {
+      "name": "shit / SOL",
+      "reserve_in_usd": "1296.386",
+      "volume_usd": {
+        "h24": "29.6784766611"
+      },
+      "pool_created_at": "2026-12-14T10:26:49Z",
+      "dex": "pump-fun"
+    }
+  ],
+  "contract": {
+    "id": "jupiter-exchange-solana",
+    "symbol": "jup",
+    "name": "Jupiter",
+    "categories": [
+      "Decentralized Exchange (DEX)",
+      "Exchange-based Tokens",
+      "Decentralized Finance (DeFi)",
+      "Perpetuals",
+      "Solana Ecosystem",
+      "Launchpad",
+      "GMCI DeFi Index",
+      "Dex Aggregator"
+    ]
+  },
+  "taken_at": "2026-12-14T10:27:44.266355Z"
+}
