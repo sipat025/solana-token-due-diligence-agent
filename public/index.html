@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Token Due-Diligence Agent</title>
+<style>
+  :root{--bg:#0b1020;--card:#141b31;--card2:#1a2340;--text:#eef1ff;--muted:#9aa7c7;--accent:#14f195;--accent2:#9945ff;--warn:#ffb020;--bad:#ff5c5c;--ok:#14f195;--border:#26315a}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#2a1a5e 0,var(--bg) 55%);color:var(--text)}
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 48px}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+  h1{font-size:30px;margin:0 0 6px} .sub{color:var(--muted);max-width:640px;line-height:1.5;margin:0}
+  .pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;border:1px solid var(--border);background:var(--card)}
+  .pill.live{color:#06281a;background:var(--accent);border-color:var(--accent)}
+  .pill.snapshot{color:#2a1a00;background:var(--warn);border-color:var(--warn)}
+  .pill.mock{color:#fff;background:#5a3d99;border-color:#5a3d99}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+  button{background:linear-gradient(90deg,var(--accent2),#14b8f1);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:14px}
+  button.ghost{background:var(--card2);border:1px solid var(--border)}
+  input{flex:1;min-width:260px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:11px 14px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  .card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+  .card .value{font-size:24px;font-weight:800;margin:6px 0 2px;word-break:break-word}
+  .card .note{color:var(--muted);font-size:13px;line-height:1.45}
+  .verdict{border-radius:14px;padding:18px;margin:16px 0;border:1px solid var(--border);background:var(--card)}
+  .verdict .big{font-size:28px;font-weight:900}
+  .verdict.warn .big{color:var(--warn)} .verdict.bad .big{color:var(--bad)} .verdict.ok .big{color:var(--ok)}
+  ul.flags{margin:10px 0 0;padding-left:20px;line-height:1.6}
+  h2{font-size:19px;margin:28px 0 12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;word-break:break-word}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#b9c6ff}
+  footer{color:var(--muted);font-size:13px;line-height:1.6;margin-top:34px;border-top:1px solid var(--border);padding-top:16px}
+  .err{background:#3a1420;border:1px solid var(--bad);border-radius:12px;padding:14px;margin:14px 0}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Solana Token Due-Diligence Agent</h1>
+      <p class="sub">One Solana token in, one sourced memo out: verdict, risk flags,
+      pool liquidity, holders and SPL security — every number linked to the
+      CoinGecko endpoint it came from.</p>
+    </div>
+    <span id="modePill" class="pill">…</span>
+  </header>
+
+  <div class="bar">
+    <button id="memoBtn">Run memo: Jupiter (JUP)</button>
+    <button id="scoutBtn" class="ghost">Scout new Solana pools</button>
+    <input id="mint" placeholder="…or paste any Solana mint address (live mode)" aria-label="Solana mint address">
+    <button id="mintBtn" class="ghost">Check mint</button>
+  </div>
+  <div id="error" class="err hidden"></div>
+
+  <section id="memo" class="hidden">
+    <div id="verdict" class="verdict"></div>
+    <div class="grid" id="cards"></div>
+    <h2>Top pools</h2>
+    <table><thead><tr><th>Pool</th><th>DEX</th><th>Liquidity (reserve)</th><th>Volume 24h</th><th>Created</th></tr></thead>
+    <tbody id="pools"></tbody></table>
+    <h2>Sources — every number, traced</h2>
+    <table><thead><tr><th>Mode</th><th>CoinGecko endpoint</th><th>Fetched at</th></tr></thead>
+    <tbody id="sources"></tbody></table>
+  </section>
+
+  <section id="scout" class="hidden">
+    <h2 id="scoutTitle">New-pool scout</h2>
+    <table><thead><tr><th>Pool</th><th>DEX</th><th>Liquidity (reserve)</th><th>Volume 24h</th><th>Created</th></tr></thead>
+    <tbody id="scoutRows"></tbody></table>
+    <p class="sub" id="scoutSource"></p>
+  </section>
+
+  <footer>
+    Market &amp; onchain data by <strong>CoinGecko</strong>. This is a due-diligence
+    summary, not financial advice. Disclosure: the candidate list comes from our
+    earlier Token Radar foundation; the agent, memos, pool scout and CoinGecko
+    client are new, built for the Superteam Long Tail hackathon since 12 Dec 2026.
+  </footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? 'n/a').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = (n) => n == null ? 'n/a' : '$' + Number(n).toLocaleString('en-US', {maximumFractionDigits: Math.abs(n) < 1 ? 6 : 2});
+const pct = (n) => n == null ? 'n/a' : Number(n).toFixed(1) + '%';
+const num = (n) => n == null ? 'n/a' : Number(n).toLocaleString('en-US');
+
+function showError(msg){ const e=$('error'); e.textContent=msg; e.classList.remove('hidden'); }
+function clearError(){ $('error').classList.add('hidden'); }
+
+async function getJson(path){
+  const r = await fetch(path);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || ('HTTP ' + r.status));
+  return body;
+}
+
+function poolRows(pools){
+  if (!pools.length) return '<tr><td colspan="5">No pools returned.</td></tr>';
+  return pools.map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.dex)}</td><td>${usd(p.reserve_in_usd)}</td><td>${usd(p.volume_24h_usd)}</td><td>${esc((p.pool_created_at||'').slice(0,10))}</td></tr>`).join('');
+}
+
+async function runMemo(path){
+  clearError();
+  try {
+    const d = await getJson(path);
+    const cls = d.verdict === 'LAYAK DILIHAT' ? 'ok' : d.verdict === 'HATI-HATI' ? 'warn' : 'bad';
+    $('verdict').className = 'verdict ' + cls;
+    $('verdict').innerHTML = `<div class="big">${esc(d.meta.name)} (${esc(String(d.meta.symbol).toUpperCase())}) — ${esc(d.verdict)}</div>
+      <div class="sub">${esc(d.verdict_en)} · Solana mint <code>${esc(d.meta.address)}</code> · data mode ${esc(d.mode)}</div>
+      ${d.flags.length ? '<ul class="flags">' + d.flags.map((f)=>'<li>⚠️ '+esc(f)+'</li>').join('') + '</ul>'
+                       : '<ul class="flags"><li>No risk flags from the current rules.</li></ul>'}`;
+    const cards = [
+      ['Price', usd(d.market?.current_price), `24h ${pct(d.market?.price_change_percentage_24h)} · 7d ${pct(d.market?.price_change_percentage_7d_in_currency)}`],
+      ['Market cap', usd(d.market?.market_cap), `Volume 24h ${usd(d.market?.total_volume)}`],
+      ['Top pool liquidity', usd(d.top_pool?.reserve_in_usd), `${esc(d.top_pool?.name)} @ ${esc(d.top_pool?.dex)} · ${d.pool_count} pools`],
+      ['Holders', num(d.info?.holders), d.info?.holder_top10_pct != null ? `Top-10 hold ${pct(d.info.holder_top10_pct)} of supply` : ''],
+      ['SPL security', `mint ${esc(d.info?.mint_authority)} · freeze ${esc(d.info?.freeze_authority)}`, `Honeypot: ${esc(d.info?.is_honeypot)}`],
+      ['Category peers', usd(d.peer_median_mcap), `Median market cap of ${d.peer_count} ${esc(d.meta.category)} peers`],
+    ];
+    $('cards').innerHTML = cards.map(([l,v,n]) =>
+      `<div class="card"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><div class="note">${n}</div></div>`).join('');
+    $('pools').innerHTML = poolRows(d.pools);
+    $('sources').innerHTML = d.sources.map((s) =>
+      `<tr><td>${esc(s.mode)}</td><td><code>${esc(s.endpoint)}</code></td><td>${esc(s.fetched_at)}</td></tr>`).join('');
+    $('memo').classList.remove('hidden');
+  } catch (e) { showError(e.message); }
+}
+
+async function runScout(){
+  clearError();
+  try {
+    const d = await getJson('/api/scout');
+    $('scoutTitle').textContent = `New-pool scout — ${d.scanned} pools scanned, ${d.candidates.length} above $${num(d.min_liquidity_usd)} liquidity`;
+    $('scoutRows').innerHTML = poolRows(d.candidates.length ? d.candidates : d.newest);
+    $('scoutSource').innerHTML = (d.candidates.length ? 'Candidates above the floor:' : 'None above the floor yet — newest pools shown instead.')
+      + ` Source: <code>${esc(d.source.endpoint)}</code> · ${esc(d.source.mode)} · fetched ${esc(d.source.fetched_at)}`;
+    $('scout').classList.remove('hidden');
+    $('scout').scrollIntoView({behavior:'smooth'});
+  } catch (e) { showError(e.message); }
+}
+
+$('memoBtn').onclick = () => runMemo('/api/memo?id=jupiter-exchange-solana');
+$('scoutBtn').onclick = runScout;
+$('mintBtn').onclick = () => {
+  const a = $('mint').value.trim();
+  if (a) runMemo('/api/memo?address=' + encodeURIComponent(a));
+};
+
+(async () => {
+  try {
+    const h = await getJson('/api/health');
+    const pill = $('modePill');
+    if (h.mode === 'LIVE') { pill.textContent = '● LIVE — CoinGecko API'; pill.className = 'pill live'; }
+    else if (h.mode === 'LIVE-SNAPSHOT') { pill.textContent = '● LIVE SNAPSHOT — ' + (h.snapshot_taken_at || ''); pill.className = 'pill snapshot'; }
+    else { pill.textContent = '● MOCK DATA'; pill.className = 'pill mock'; }
+  } catch {}
+  runMemo('/api/memo?id=jupiter-exchange-solana');
+  if (new URLSearchParams(location.search).get('scout') === '1') setTimeout(runScout, 600);
+})();
+</script>
+</body>
+</html>
