@@ -145,7 +145,7 @@ snapshot of it); no foundation numbers are presented as market facts.
 
 ## License
 
-To be chosen by the repository owner before public release.
+MIT — see [LICENSE](LICENSE).
 
 ---
 
